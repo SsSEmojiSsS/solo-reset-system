@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Exo 2', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian-950: #030712;
+  --color-obsidian-900: #050b18;
+  --color-obsidian-800: #0b162c;
+  --color-system-cyan: #00d4ff;
+  --color-system-blue: #3b82f6;
+  --color-monarch-purple: #8b5cf6;
+  --color-penalty-red: #ef4444;
+}
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #030712;
+  font-family: var(--font-sans);
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Holographic Obsidian Grid Backdrop */
+.system-grid-bg {
+  background-color: #030712;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 85% 88%, rgba(139, 92, 246, 0.09) 0%, transparent 44%),
+    linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+  background-position: center top, center bottom, center center, center center;
+}
+
+.system-grid-penalty {
+  background-color: #07030a;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+    linear-gradient(rgba(239, 68, 68, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 68, 68, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+}
+
+/* Chamfered sci-fi clip paths */
+.chamfer-md {
+  clip-path: polygon(
+    12px 0%,
+    100% 0%,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0% 100%,
+    0% 12px
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    8px 0%,
+    100% 0%,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0% 100%,
+    0% 8px
+  );
+}
+
+.chamfer-both {
+  clip-path: polygon(
+    14px 0%,
+    calc(100% - 14px) 0%,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0% calc(100% - 14px),
+    0% 14px
+  );
+}
+
+/* Neon text glows */
+.glow-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.65), 0 0 24px rgba(0, 212, 255, 0.25);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.75), 0 0 24px rgba(139, 92, 246, 0.35);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.8), 0 0 22px rgba(239, 68, 68, 0.35);
+}
+
+/* Neon box glows */
+.glow-cyan {
+  box-shadow: 0 0 18px rgba(0, 212, 255, 0.22), inset 0 0 18px rgba(0, 212, 255, 0.06);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.28), inset 0 0 18px rgba(139, 92, 246, 0.08);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3), inset 0 0 18px rgba(239, 68, 68, 0.08);
+}
+
+/* Subtle scanline overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 212, 255, 0.025) 4px
+  );
+  border-radius: inherit;
+}
+
+/* Animations */
+@keyframes systemBoot {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+    filter: brightness(1.6);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.01) translateY(0);
+    filter: brightness(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes barShimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes pulseBorder {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-system-boot {
+  animation: systemBoot 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: barShimmer 2.8s infinite linear;
+}
+
+.animate-pulse-soft {
+  animation: pulseBorder 2.4s ease-in-out infinite;
+}
+
+/* Custom thin futuristic scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 11, 24, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.32);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.6);
+}
+
+/* Safe area helpers */
+.pt-safe {
+  padding-top: max(12px, var(--safe-top));
+}
+
+.pb-safe {
+  padding-bottom: max(10px, var(--safe-bottom));
+}
